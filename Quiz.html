@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--Link for specific font-->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <!--Text alignment, font style, and grid box code-->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #b1bce0;
+      font-family: "Orbitron", sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      border: 2px solid rgb(70, 72, 218);
+    }
+    
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: rgb(70, 72, 218);
+    }
+    
+    header p {
+      font-weight: normal;
+      line-height: 1.6;
+      font-size: 1rem;
+      color: #333;
+    }
+    
+    p {
+      font-weight: bold;
+    }
+    
+    /* Navigation menu */
+    nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+    }
+    
+    nav a {
+      display: inline-block;
+      padding: 12px 20px;
+      background-color: rgb(70, 72, 218);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+    
+    nav a:hover {
+      background-color: #4448da;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(70, 72, 218, 0.4);
+    }
+    
+    /* Main content area */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(70, 72, 218, 0.2);
+      border-top: 2px solid rgb(70, 72, 218);
+      border-radius: 8px;
+      margin-top: auto;
+    }
+    
+    footer p {
+      font-weight: normal;
+      font-size: 0.9rem;
+      color: #333;
+    }
+  </style>
+  <title> All about Playstation Games </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!--Title and description-->
+<header>
+  <h1> Quiz! </h1>
+  <p> This is a quiz that goes over the first iteration of my website and what information you could have got from it. This is a five question quiz with fill in the blank, multiple choice, and multiple select. Your score is given at the end, good luck!</p>
+</header>
+
+<!--Navigation menu-->
+<nav>
+  <a href = "Home.html"> Home </a>
+  <a href = "History.html"> History of Playstation </a>
+  <a href = "Exclusive.html"> Exclusive Games </a>
+  <a href = "Key Concepts.html"> Key Concepts to Know </a>
+  <a href = "References.html"> Where to Find more on PlayStation </a>
+  <a href = "About.html"> About Me! </a>
+  <a href = "Quiz.html"> Quiz! </a>
+</nav>
+
+<!--Main content area-->
+<main>
+  <section style="text-align: center; padding: 40px 20px;">
+  </section>
+</main>
+
+<!--Quiz Question 1-->
+<h2>
+    Question 1!
+</h2>
+<p><strong> Fill in the Blank: </strong>
+    The PlayStation was first released in the year ________. </strong>
+    <input type="text" name="q1"/>
+</p>
+
+<!--Quiz Question 2-->
+<h2>
+    Question 2!
+</h2>
+<p><strong> Multiple Select: </strong>
+    Which of the following are PlayStation exclusive games? (Select all that apply) </strong>
+    <br>
+    <input type="checkbox" name="q2a" value = "a"/> God of War <br>
+    <input type="checkbox" name="q2a" value = "b"/> Halo <br>
+    <input type="checkbox" name="q2a" value = "c"/> Uncharted <br>
+    <input type="checkbox" name="q2a" value = "d"/> The Last of Us <br>
+    <input type="checkbox" name="q2a" value = "e"/> Tetris <br>
+</p>
+
+<!--Quiz Question 3-->
+<h2>
+    Question 3!
+</h2>
+<p><strong> Multiple Choice: </strong>
+    Which console is the latest generation of PlayStation? </strong>
+    <br>
+    <input type="radio" name="q3" value = "a"/> PlayStation 6 <br>
+    <!--Right answer-->
+    <input type="radio" name="q3" value = "b"/> PlayStation 5 <br>
+    <input type="radio" name="q3" value = "c"/> PS Vita <br>
+    <input type="radio" name="q3" value = "d"/> PC <br>
+</p>
+
+<!--Quiz Question 4-->
+<h2>
+    Question 4!
+</h2>
+<p><strong> Multiple Choice: </strong>
+    What is the name of the PlayStation controller? </strong>
+    <br>
+    <input type="radio" name="q4" value = "a"/> Playstation Pad <br>
+    <!--Right answer-->
+    <input type="radio" name="q4" value = "b"/> DualSense <br>
+    <input type="radio" name="q4" value = "c"/> DuelShock <br>
+    <input type="radio" name="q4" value = "d"/> GameStation Controller <br>
+</p>
+
+<!--Quiz Question 5-->
+<h2>
+    Question 5!
+</h2>
+<p><strong> Multiple Choice: </strong>
+    Who is the "Father" of Playstation? </strong>
+    <br>
+      <!--Right answer-->
+    <input type="radio" name="q5" value = "a"/> Ken Kutaragi <br>
+    <input type="radio" name="q5" value = "b"/> Shigeru Miyamoto <br>
+    <input type="radio" name="q5" value = "c"/> Hideo Kojima <br>
+    <input type="radio" name="q5" value = "d"/> Gabe Newell <br>
+</p>
+  <!--Ending footer on the page-->
+    <footer class = "glow-footer">
+      <div class="glow-trail"></div>
+        <p>© 2025 All About Playstation. All rights reserved.</p>
+    </footer>
+
+    <button type="button" onClick = "gradeQuiz()" >Submit Quiz</button>
+    <button type="button" onClick = "resetQuiz()" >Reset Quiz</button>
+<!--Grading and Resetting (hidden text)-->
+<script>
+function gradeQuiz() 
+{
+let score = 0;
+const totalQuestions = 5;
+const answers =
+{
+  q1: "1994",
+  q2: ["a", "c", "d"],
+  q3: "b",
+  q4: "b",
+  q5: "a"
+};
+
+
+const q1Answer = document.getElementsByName("q1")[0].value;
+if (q1Answer === answers.q1) 
+{
+  score++;
+}
+
+const q2Answers = [];
+const q2Options = document.getElementsByName("q2a");
+for (let i = 0; i < q2Options.length; i++)
+{
+  if (q2Options[i].checked)
+    {
+      q2Answers.push(q2Options[i].value);
+    }
+}
+if (JSON.stringify(q2Answers.sort()) === JSON.stringify(answers.q2.sort()))
+{   
+    score++;
+}
+
+
+const q3Options = document.getElementsByName("q3");
+for (let i = 0; i < q3Options.length; i++)
+{
+  if (q3Options[i].checked && q3Options[i].value === answers.q3)
+    {
+      score++;
+    }
+}
+
+const q4Options = document.getElementsByName("q4");
+for (let i = 0; i < q4Options.length; i++)
+{
+  if (q4Options[i].checked && q4Options[i].value === answers.q4)
+    {
+      score++;
+    }
+}
+
+const q5Options = document.getElementsByName("q5");
+for (let i = 0; i < q5Options.length; i++)
+{
+  if (q5Options[i].checked && q5Options[i].value === answers.q5)
+    {
+      score++;
+    }
+}
+const passed = score >= 3;
+const result = passed ? "PASS" : "FAIL";
+const resultColor = passed ? "green" : "red";
+
+const resultDiv = document.createElement("div");
+resultDiv.style.textAlign = "center";
+resultDiv.style.fontSize = "24px";
+resultDiv.style.fontWeight = "bold";
+resultDiv.style.color = resultColor;
+resultDiv.style.marginTop = "20px";
+resultDiv.innerHTML = "Score: " + score + " / " + totalQuestions + "<br>Result: <span style='color: " + resultColor + "'>" + result + "</span>";
+document.body.appendChild(resultDiv);
+
+const answersDiv = document.createElement("div");
+answersDiv.style.marginTop = "30px";
+answersDiv.style.padding = "15px";
+answersDiv.style.backgroundColor = "rgba(255, 255, 255)";
+answersDiv.style.borderRadius = "10px";
+answersDiv.innerHTML = "<h3 style='text-align: center;'>Correct Answers:</h3>" +
+  "<p><strong>Q1:</strong> 1994</p>" +
+  "<p><strong>Q2:</strong> God of War, Uncharted, The Last of Us</p>" +
+  "<p><strong>Q3:</strong> PlayStation 5</p>" +
+  "<p><strong>Q4:</strong> DualSense</p>" +
+  "<p><strong>Q5:</strong> Ken Kutaragi</p>";
+document.body.appendChild(answersDiv);
+}
+function resetQuiz() 
+{
+  document.getElementsByName("q1")[0].value = "";
+  
+  const q2Options = document.getElementsByName("q2a");
+  for (let i = 0; i < q2Options.length; i++) 
+  {
+    q2Options[i].checked = false;
+  }
+
+  const q3Options = document.getElementsByName("q3");
+  for (let i = 0; i < q3Options.length; i++) 
+  {
+    q3Options[i].checked = false;
+  }
+
+  const q4Options = document.getElementsByName("q4");
+  for (let i = 0; i < q4Options.length; i++) 
+  {
+    q4Options[i].checked = false;
+  }
+
+  const q5Options = document.getElementsByName("q5");
+  for (let i = 0; i < q5Options.length; i++) 
+  {
+    q5Options[i].checked = false;
+  }
+  
+  document.querySelectorAll("body > div").forEach(div => 
+  {
+    if (div.innerHTML.includes("Score:") || div.innerHTML.includes("Correct Answers:")) 
+    {
+      div.remove();
+    }
+  });
+  
+  const reset = alert("The quiz has been reset.");
+}
+document.getElementById("reset").addEventListener("click", resetQuiz);
+
+</script>
+    <script src="script.js"></script>
+</body>
+</html>

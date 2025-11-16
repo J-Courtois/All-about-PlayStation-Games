@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--Link for specific font-->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <!--Text alignment, font style, and grid box code-->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #b1bce0;
+      font-family: "Orbitron", sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      border: 2px solid rgb(70, 72, 218);
+    }
+    
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: rgb(70, 72, 218);
+    }
+    
+    header p {
+      font-weight: normal;
+      line-height: 1.6;
+      font-size: 1rem;
+      color: #333;
+    }
+    
+    p {
+      font-weight: bold;
+    }
+    
+    /* Navigation menu */
+    nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+    }
+    
+    nav a {
+      display: inline-block;
+      padding: 12px 20px;
+      background-color: rgb(70, 72, 218);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+    
+    nav a:hover {
+      background-color: #4448da;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(70, 72, 218, 0.4);
+    }
+    
+    /* GitHub button */
+    .github-btn {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #24292e;
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .github-btn svg { width: 16px; height: 16px; }
+
+    .github-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(36,41,46,0.25);
+    }
+    
+    /* Main content area */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(70, 72, 218, 0.2);
+      border-top: 2px solid rgb(70, 72, 218);
+      border-radius: 8px;
+      margin-top: auto;
+    }
+    
+    footer p {
+      font-weight: normal;
+      font-size: 0.9rem;
+      color: #333;
+    }
+    
+    /* Timeline section */
+    .timeline-section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px 20px;
+    }
+    
+    .timeline-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: rgb(70, 72, 218);
+      margin-bottom: 40px;
+    }
+    
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: rgb(70, 72, 218);
+    }
+    
+    .timeline-item {
+      margin-bottom: 40px;
+      position: relative;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content {
+      margin-left: 0;
+      margin-right: 52%;
+      text-align: right;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-content {
+      margin-left: 52%;
+      margin-right: 0;
+      text-align: left;
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      background: rgb(70, 72, 218);
+      border: 4px solid #b1bce0;
+      border-radius: 50%;
+      z-index: 10;
+    }
+    
+    .timeline-content {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid rgb(70, 72, 218);
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-content:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(70, 72, 218, 0.2);
+    }
+    
+    .timeline-year {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: rgb(70, 72, 218);
+      margin-bottom: 5px;
+    }
+    
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: #555;
+      font-weight: normal;
+      line-height: 1.5;
+    }
+    
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 0;
+      }
+      
+      .timeline-item:nth-child(odd) .timeline-content,
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: 30px;
+        margin-right: 0;
+        text-align: left;
+      }
+      
+      .timeline-dot {
+        left: 0;
+      }
+      
+      .timeline-content {
+        border-left: 4px solid rgb(70, 72, 218);
+      }
+    }
+  </style>
+  <title> All about Playstation Games </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!--Title and description-->
+<header>
+  <h1> All About Playstation </h1>
+  <p> Playstation's vast catalog of games that spans for over 30 years has kept people glued to there TV screens enjoying all new experiences and memories with their families. This site serves a memorial for all of the biggest games and overall catalog that have kept people engaged for decades.</p>
+</header>
+
+<!--Navigation menu-->
+<nav>
+  <a href = "Home.html"> Home </a>
+  <a href = "History.html"> History of Playstation </a>
+  <a href = "Exclusive.html"> Exclusive Games </a>
+  <a href = "Key Concepts.html"> Key Concepts to Know </a>
+  <a href = "References.html"> Where to Find more on PlayStation </a>
+  <a href = "About.html"> About Me! </a>
+  <a href = "Quiz.html"> Quiz! </a>
+  <!-- Replace the URL below with your repository URL -->
+  <a class="github-btn" href="https://github.com/USERNAME/REPO" target="_blank" rel="noopener">
+    <!-- GitHub mark (inline SVG) -->
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.77c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+    View on GitHub
+  </a>
+</nav>
+
+<!--Main content area-->
+<main>
+  <section style="text-align: center; padding: 40px 20px;">
+    <h2 style="font-size: 1.8rem; color: rgb(70, 72, 218); margin-bottom: 20px;">Welcome!</h2>
+    <p style="font-weight: normal; font-size: 1.05rem; line-height: 1.8; max-width: 600px; margin: 0 auto;">Explore the history, exclusive titles, key concepts, and test your knowledge with our quiz.</p>
+  </section>
+</main>
+
+<!-- Timeline Section -->
+<section class="timeline-section">
+  <h2>A Timeline of How PlayStation has Developed</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">1994</div>
+        <div class="timeline-title">PlayStation 1</div>
+        <div class="timeline-desc">The original PlayStation revolutionized gaming with 3D graphics and iconic franchises like Final Fantasy, Metal Gear Solid, and Resident Evil.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2000</div>
+        <div class="timeline-title">PlayStation 2</div>
+        <div class="timeline-desc">The best-selling console of all time with over 155 million units sold. Introduced DVD support and legendary games like Grand Theft Auto and Kingdom Hearts.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2006</div>
+        <div class="timeline-title">PlayStation 3</div>
+        <div class="timeline-desc">Featured Blu-ray technology, online multiplayer, and the Cell processor. Brought iconic titles like Uncharted, The Last of Us, and God of War III.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2013</div>
+        <div class="timeline-title">PlayStation 4</div>
+        <div class="timeline-desc">Focused on powerful gaming with improved architecture. The PS4 became a cultural phenomenon with exclusives like God of War (2018), Spider-Man, and Horizon.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-title">PlayStation 5</div>
+        <div class="timeline-desc">The latest generation with lightning-fast SSD, 4K gaming at 120fps, and DualSense haptic feedback. Features amazing exclusives like Ratchet & Clank and Final Fantasy XVI.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!--Ending footer on the page-->
+    <footer class = "glow-footer">
+      <div class="glow-trail"></div>
+        <p>© 2025 All About Playstation. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
